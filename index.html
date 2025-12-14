@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Results 360 | School Results & Performance Insights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0f3d63;
+            --primary-dark: #082a45;
+            --primary-light: #1f5a8d;
+            --accent: #1f7fd8;
+            --accent-light: #5dade2;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --muted: #718096;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg-light);
+            font-size: 16px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* UTILITIES */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* NAV */
+        nav {
+            background: var(--bg-lighter);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        nav:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo::before {
+            content: "◆";
+            font-size: 1.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-light);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--primary-light));
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--primary-light) 100%);
+            color: #fff;
+            padding: 120px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        header p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 1.2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        header .btn {
+            margin-top: 40px;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 90px 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        h3 {
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        /* SECTIONS */
+        section.light {
+            background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-lighter) 100%);
+        }
+
+        /* GRID & CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--bg-lighter);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--primary-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+            transform: translateY(-6px);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            margin-bottom: 0;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* PROCESS */
+        .steps {
+            counter-reset: step;
+        }
+
+        .step {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--primary-light));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .step::after {
+            content: "";
+            position: absolute;
+            left: 24px;
+            top: 50px;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(180deg, var(--accent), transparent);
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            text-align: center;
+            padding: 100px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .cta::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .cta .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            color: #fff;
+            font-size: 2.8rem;
+        }
+
+        .cta p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: auto auto 35px;
+            font-size: 1.15rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--primary-light));
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 50px 24px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                padding: 80px 24px;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 60px 24px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 0.95rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                padding-left: 70px;
+            }
+
+            .step::before {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav-container {
+                padding: 12px 16px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 0.9rem;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .btn {
+                padding: 12px 28px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Results 360</div>
+            <div class="nav-links">
+                <a href="#solution">Solution</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#schools">Who It’s For</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header>
+        <div class="container">
+            <h1>Clear Results. Smart Insights. Better Decisions.</h1>
+            <p>
+                Transform scattered examination results into actionable insights. Results 360 helps schools present results professionally and make data-driven academic decisions.
+            </p>
+            <a href="#contact" class="btn">
+                <i class="fas fa-arrow-right"></i>
+                Get Started
+            </a>
+        </div>
+    </header>
+
+    <!-- PROBLEM -->
+    <section>
+        <div class="container">
+            <h2>The Challenge Schools Face</h2>
+            <p>
+                During results periods, schools struggle with scattered data and unstructured information. While individual results exist, there's no consolidated view of student, subject, and cohort performance. This limits effective academic review and planning.
+            </p>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solution" class="light">
+        <div class="container">
+            <h2>The Results 360 Solution</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-file-alt card-icon"></i>
+                    <h3>Professional Results Presentation</h3>
+                    <p>
+                        Present examination results with clarity and professionalism that reflects your school's standards and builds confidence.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-chart-bar card-icon"></i>
+                    <h3>Performance Insights</h3>
+                    <p>
+                        Get subject and cohort summaries that provide administrators with a complete performance picture at a glance.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-lightbulb card-icon"></i>
+                    <h3>Decision-Supporting Analytics</h3>
+                    <p>
+                        Leverage meaningful insights to support academic planning, identify improvement areas, and prepare for future cohorts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section>
+        <div class="container">
+            <h2>How It Works</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <p><strong>Upload Your Data</strong> — Schools provide examination results in a simple format.</p>
+                </div>
+                <div class="step">
+                    <p><strong>We Organize & Structure</strong> — Results are processed, organized, and professionally formatted.</p>
+                </div>
+                <div class="step">
+                    <p><strong>Get Clear Reports</strong> — Receive comprehensive reports and performance summaries ready to share.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits" class="light">
+        <div class="container">
+            <h2>What Schools Gain</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-eye card-icon"></i>
+                    <h3>Crystal Clear Results</h3>
+                    <p>Easy-to-understand results for students, parents, and administrators. No confusion, just clarity.</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-bolt card-icon"></i>
+                    <h3>Save Time & Energy</h3>
+                    <p>Reduce workload during results periods. Less stress, more time for what matters — supporting students.</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-compass card-icon"></i>
+                    <h3>Better Planning</h3>
+                    <p>Make informed decisions with reliable data. Plan curriculum, identify support needs, and track improvement.</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-shield-alt card-icon"></i>
+                    <h3>Data Security</h3>
+                    <p>Your school's data is protected with enterprise-grade security. Privacy and confidentiality guaranteed.</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-users card-icon"></i>
+                    <h3>Stakeholder Confidence</h3>
+                    <p>Professional presentations build trust with parents, students, and educational authorities.</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-graduation-cap card-icon"></i>
+                    <h3>Academic Excellence</h3>
+                    <p>Use insights to identify strengths and improvement areas. Drive sustainable academic growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section id="schools">
+        <div class="container">
+            <h2>Perfect For</h2>
+            <p>
+                Results 360 is purpose-built for <strong>Basic Schools, Junior High Schools, and Senior High Schools</strong>. 
+                Whether you're an administrator, academic coordinator, or headteacher, Results 360 gives you the clarity and 
+                insights needed to make confident, data-driven decisions about your school's academic performance.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Results?</h2>
+            <p>
+                Move beyond scattered data. Gain the clarity, insights, and confidence your school deserves.
+            </p>
+            <a href="#" class="btn">
+                <i class="fas fa-envelope"></i>
+                Contact Us Today
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Results 360</h4>
+                <p>Transforming school results into actionable insights for academic excellence.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#solution">Solution</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#schools">For Schools</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Get in Touch</h4>
+                <ul>
+                    <li>📧 <a href="mailto:info@results360.com">info@results360.com</a></li>
+                    <li>📱 <a href="tel:+233XXXXXXXXX">+233 XXX XXX XXX</a></li>
+                    <li>🌍 <a href="#">www.results360.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Results 360. All rights reserved. | Empowering Schools with Data-Driven Insights.
+        </div>
+    </footer>
+
+</body>
+
+</html>
