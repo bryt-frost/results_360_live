@@ -133,9 +133,40 @@
             width: 100%;
         }
 
+        /* HAMBURGER MENU */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
         /* HERO */
         header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--primary-light) 100%);
+            background: linear-gradient(135deg, rgba(15, 61, 99, 0.85) 0%, rgba(8, 42, 69, 0.85) 50%, rgba(31, 90, 141, 0.85) 100%), url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80') center/cover;
             color: #fff;
             padding: 120px 24px;
             text-align: center;
@@ -186,6 +217,7 @@
             font-size: 1.2rem;
             opacity: 0.95;
             line-height: 1.8;
+            color: #cecece;
         }
 
         header .btn {
@@ -469,6 +501,48 @@
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-lighter);
+                flex-direction: column;
+                gap: 0;
+                padding: 20px 24px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow-md);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .nav-links.active {
+                max-height: 300px;
+            }
+
+            .nav-links a {
+                padding: 12px 0;
+                font-size: 1rem;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-container {
+                position: relative;
+            }
+
             header {
                 padding: 80px 24px;
             }
@@ -491,14 +565,6 @@
 
             section {
                 padding: 60px 24px;
-            }
-
-            .nav-links {
-                gap: 20px;
-            }
-
-            .nav-links a {
-                font-size: 0.95rem;
             }
 
             .grid {
@@ -556,10 +622,15 @@
     <nav>
         <div class="nav-container">
             <div class="logo">Results 360</div>
-            <div class="nav-links">
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
                 <a href="#solution">Solution</a>
                 <a href="#benefits">Benefits</a>
-                <a href="#schools">Who It’s For</a>
+                <a href="#schools">For Schools</a>
                 <a href="#contact">Contact</a>
             </div>
         </div>
@@ -580,7 +651,7 @@
     </header>
 
     <!-- PROBLEM -->
-    <section>
+    <section style="background: linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0.95)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&q=80') right/cover; background-attachment: fixed;">
         <div class="container">
             <h2>The Challenge Schools Face</h2>
             <p>
@@ -596,6 +667,7 @@
 
             <div class="grid">
                 <div class="card">
+                    <div class="card-image" style="background: url('https://images.unsplash.com/photo-1450849708868-641de78dc650?w=500&q=80') center/cover; height: 200px; border-radius: 12px 12px 0 0; margin: -40px -40px 20px -40px;"></div>
                     <i class="fas fa-file-alt card-icon"></i>
                     <h3>Professional Results Presentation</h3>
                     <p>
@@ -604,6 +676,7 @@
                 </div>
 
                 <div class="card">
+                    <div class="card-image" style="background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80') center/cover; height: 200px; border-radius: 12px 12px 0 0; margin: -40px -40px 20px -40px;"></div>
                     <i class="fas fa-chart-bar card-icon"></i>
                     <h3>Performance Insights</h3>
                     <p>
@@ -612,6 +685,7 @@
                 </div>
 
                 <div class="card">
+                    <div class="card-image" style="background: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&q=80') center/cover; height: 200px; border-radius: 12px 12px 0 0; margin: -40px -40px 20px -40px;"></div>
                     <i class="fas fa-lightbulb card-icon"></i>
                     <h3>Decision-Supporting Analytics</h3>
                     <p>
@@ -648,36 +722,42 @@
 
             <div class="grid">
                 <div class="card">
+                    <div class="card-image" style="background: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&q=80') center/cover; height: 200px; border-radius: 12px 12px 0 0; margin: -40px -40px 20px -40px;"></div>
                     <i class="fas fa-eye card-icon"></i>
                     <h3>Crystal Clear Results</h3>
                     <p>Easy-to-understand results for students, parents, and administrators. No confusion, just clarity.</p>
                 </div>
 
                 <div class="card">
+                    <div class="card-image" style="background: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500&q=80') center/cover; height: 200px; border-radius: 12px 12px 0 0; margin: -40px -40px 20px -40px;"></div>
                     <i class="fas fa-bolt card-icon"></i>
                     <h3>Save Time & Energy</h3>
                     <p>Reduce workload during results periods. Less stress, more time for what matters — supporting students.</p>
                 </div>
 
                 <div class="card">
+                    <div class="card-image" style="background: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&q=80') center/cover; height: 200px; border-radius: 12px 12px 0 0; margin: -40px -40px 20px -40px;"></div>
                     <i class="fas fa-compass card-icon"></i>
                     <h3>Better Planning</h3>
                     <p>Make informed decisions with reliable data. Plan curriculum, identify support needs, and track improvement.</p>
                 </div>
 
                 <div class="card">
+                    <div class="card-image" style="background: url('https://images.unsplash.com/photo-1551632786-de41eccbe117?w=500&q=80') center/cover; height: 200px; border-radius: 12px 12px 0 0; margin: -40px -40px 20px -40px;"></div>
                     <i class="fas fa-shield-alt card-icon"></i>
                     <h3>Data Security</h3>
                     <p>Your school's data is protected with enterprise-grade security. Privacy and confidentiality guaranteed.</p>
                 </div>
 
                 <div class="card">
+                    <div class="card-image" style="background: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&q=80') center/cover; height: 200px; border-radius: 12px 12px 0 0; margin: -40px -40px 20px -40px;"></div>
                     <i class="fas fa-users card-icon"></i>
                     <h3>Stakeholder Confidence</h3>
                     <p>Professional presentations build trust with parents, students, and educational authorities.</p>
                 </div>
 
                 <div class="card">
+                    <div class="card-image" style="background: url('https://images.unsplash.com/photo-1427504494785-cdedaa6e1d8f?w=500&q=80') center/cover; height: 200px; border-radius: 12px 12px 0 0; margin: -40px -40px 20px -40px;"></div>
                     <i class="fas fa-graduation-cap card-icon"></i>
                     <h3>Academic Excellence</h3>
                     <p>Use insights to identify strengths and improvement areas. Drive sustainable academic growth.</p>
@@ -750,6 +830,35 @@
             © 2025 Results 360. All rights reserved. | Empowering Schools with Data-Driven Insights.
         </div>
     </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        const navItems = navLinks.querySelectorAll('a');
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = event.target.closest('nav');
+            if (!isClickInsideNav) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
 
 </body>
 
